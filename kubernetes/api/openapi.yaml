@@ -245585,6 +245585,7 @@ components:
             \ and selected in the PodSpec, Overhead will be set to the value defined\
             \ in the corresponding RuntimeClass, otherwise it will remain unset and\
             \ treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md"
+          nullable: true
           type: object
         preemptionPolicy:
           description: "PreemptionPolicy is the Policy for preempting pods with lower\

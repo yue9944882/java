@@ -182,7 +182,7 @@ public class V1PodSpec {
   public static final String SERIALIZED_NAME_OVERHEAD = "overhead";
   @SerializedName(SERIALIZED_NAME_OVERHEAD)
   @jakarta.annotation.Nullable
-  private Map<String, Quantity> overhead = new HashMap<>();
+  private Map<String, Quantity> overhead;
 
   public static final String SERIALIZED_NAME_PREEMPTION_POLICY = "preemptionPolicy";
   @SerializedName(SERIALIZED_NAME_PREEMPTION_POLICY)
