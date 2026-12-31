@@ -1,0 +1,149 @@
+Manually keep V1JSONSchemaProps free of the generated additionalProperties holder (it has a real 'additionalProperties' field)
+and keep master's behavior of ignoring unknown JSON fields.
+
+--- a/kubernetes/src/main/java/io/kubernetes/client/openapi/models/V1JSONSchemaProps.java
++++ b/kubernetes/src/main/java/io/kubernetes/client/openapi/models/V1JSONSchemaProps.java
+@@ -1246,52 +1246,8 @@
+ 
+   public void setxKubernetesValidations(@jakarta.annotation.Nullable List<V1ValidationRule> xKubernetesValidations) {
+     this.xKubernetesValidations = xKubernetesValidations;
+-  }
+-
+-  /**
+-   * A container for additional, undeclared properties.
+-   * This is a holder for any undeclared properties as specified with
+-   * the 'additionalProperties' keyword in the OAS document.
+-   */
+-  private Map<String, Object> additionalProperties;
+-
+-  /**
+-   * Set the additional (undeclared) property with the specified name and value.
+-   * If the property does not already exist, create it otherwise replace it.
+-   *
+-   * @param key name of the property
+-   * @param value value of the property
+-   * @return the V1JSONSchemaProps instance itself
+-   */
+-  public V1JSONSchemaProps putAdditionalProperty(String key, Object value) {
+-    if (this.additionalProperties == null) {
+-        this.additionalProperties = new HashMap<String, Object>();
+-    }
+-    this.additionalProperties.put(key, value);
+-    return this;
+-  }
+-
+-  /**
+-   * Return the additional (undeclared) property.
+-   *
+-   * @return a map of objects
+-   */
+-  public Map<String, Object> getAdditionalProperties() {
+-    return additionalProperties;
+   }
+ 
+-  /**
+-   * Return the additional (undeclared) property with the specified name.
+-   *
+-   * @param key name of the property
+-   * @return an object
+-   */
+-  public Object getAdditionalProperty(String key) {
+-    if (this.additionalProperties == null) {
+-        return null;
+-    }
+-    return this.additionalProperties.get(key);
+-  }
+ 
+ 
+   @Override
+@@ -1346,13 +1302,12 @@
+         Objects.equals(this.xKubernetesListType, v1JSONSchemaProps.xKubernetesListType) &&
+         Objects.equals(this.xKubernetesMapType, v1JSONSchemaProps.xKubernetesMapType) &&
+         Objects.equals(this.xKubernetesPreserveUnknownFields, v1JSONSchemaProps.xKubernetesPreserveUnknownFields) &&
+-        Objects.equals(this.xKubernetesValidations, v1JSONSchemaProps.xKubernetesValidations)&&
+-        Objects.equals(this.additionalProperties, v1JSONSchemaProps.additionalProperties);
++        Objects.equals(this.xKubernetesValidations, v1JSONSchemaProps.xKubernetesValidations);
+   }
+ 
+   @Override
+   public int hashCode() {
+-    return Objects.hash($ref, $schema, additionalItems, additionalProperties, allOf, anyOf, _default, definitions, dependencies, description, _enum, example, exclusiveMaximum, exclusiveMinimum, externalDocs, format, id, items, maxItems, maxLength, maxProperties, maximum, minItems, minLength, minProperties, minimum, multipleOf, not, nullable, oneOf, pattern, patternProperties, properties, required, title, type, uniqueItems, xKubernetesEmbeddedResource, xKubernetesIntOrString, xKubernetesListMapKeys, xKubernetesListType, xKubernetesMapType, xKubernetesPreserveUnknownFields, xKubernetesValidations, additionalProperties);
++    return Objects.hash($ref, $schema, additionalItems, additionalProperties, allOf, anyOf, _default, definitions, dependencies, description, _enum, example, exclusiveMaximum, exclusiveMinimum, externalDocs, format, id, items, maxItems, maxLength, maxProperties, maximum, minItems, minLength, minProperties, minimum, multipleOf, not, nullable, oneOf, pattern, patternProperties, properties, required, title, type, uniqueItems, xKubernetesEmbeddedResource, xKubernetesIntOrString, xKubernetesListMapKeys, xKubernetesListType, xKubernetesMapType, xKubernetesPreserveUnknownFields, xKubernetesValidations);
+   }
+ 
+   @Override
+@@ -1403,7 +1358,6 @@
+     sb.append("    xKubernetesMapType: ").append(toIndentedString(xKubernetesMapType)).append("\n");
+     sb.append("    xKubernetesPreserveUnknownFields: ").append(toIndentedString(xKubernetesPreserveUnknownFields)).append("\n");
+     sb.append("    xKubernetesValidations: ").append(toIndentedString(xKubernetesValidations)).append("\n");
+-    sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
+     sb.append("}");
+     return sb.toString();
+   }
+@@ -1443,6 +1397,7 @@
+           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in V1JSONSchemaProps is not found in the empty JSON string", V1JSONSchemaProps.openapiRequiredFields.toString()));
+         }
+       }
++
+         JsonObject jsonObj = jsonElement.getAsJsonObject();
+       if ((jsonObj.get("$ref") != null && !jsonObj.get("$ref").isJsonNull()) && !jsonObj.get("$ref").isJsonPrimitive()) {
+         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `$ref` to be a primitive type in the JSON string but got `%s`", jsonObj.get("$ref").toString()));
+@@ -1567,28 +1522,6 @@
+            @Override
+            public void write(JsonWriter out, V1JSONSchemaProps value) throws IOException {
+              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
+-             obj.remove("additionalProperties");
+-             // serialize additional properties
+-             if (value.getAdditionalProperties() != null) {
+-               for (Map.Entry<String, Object> entry : value.getAdditionalProperties().entrySet()) {
+-                 if (entry.getValue() instanceof String)
+-                   obj.addProperty(entry.getKey(), (String) entry.getValue());
+-                 else if (entry.getValue() instanceof Number)
+-                   obj.addProperty(entry.getKey(), (Number) entry.getValue());
+-                 else if (entry.getValue() instanceof Boolean)
+-                   obj.addProperty(entry.getKey(), (Boolean) entry.getValue());
+-                 else if (entry.getValue() instanceof Character)
+-                   obj.addProperty(entry.getKey(), (Character) entry.getValue());
+-                 else {
+-                   JsonElement jsonElement = gson.toJsonTree(entry.getValue());
+-                   if (jsonElement.isJsonArray()) {
+-                     obj.add(entry.getKey(), jsonElement.getAsJsonArray());
+-                   } else {
+-                     obj.add(entry.getKey(), jsonElement.getAsJsonObject());
+-                   }
+-                 }
+-               }
+-             }
+              elementAdapter.write(out, obj);
+            }
+ 
+@@ -1596,28 +1529,7 @@
+            public V1JSONSchemaProps read(JsonReader in) throws IOException {
+              JsonElement jsonElement = elementAdapter.read(in);
+              validateJsonElement(jsonElement);
+-             JsonObject jsonObj = jsonElement.getAsJsonObject();
+-             // store additional fields in the deserialized instance
+-             V1JSONSchemaProps instance = thisAdapter.fromJsonTree(jsonObj);
+-             for (Map.Entry<String, JsonElement> entry : jsonObj.entrySet()) {
+-               if (!openapiFields.contains(entry.getKey())) {
+-                 if (entry.getValue().isJsonPrimitive()) { // primitive type
+-                   if (entry.getValue().getAsJsonPrimitive().isString())
+-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsString());
+-                   else if (entry.getValue().getAsJsonPrimitive().isNumber())
+-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsNumber());
+-                   else if (entry.getValue().getAsJsonPrimitive().isBoolean())
+-                     instance.putAdditionalProperty(entry.getKey(), entry.getValue().getAsBoolean());
+-                   else
+-                     throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` has unknown primitive type. Value: %s", entry.getKey(), entry.getValue().toString()));
+-                 } else if (entry.getValue().isJsonArray()) {
+-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), List.class));
+-                 } else { // JSON object
+-                     instance.putAdditionalProperty(entry.getKey(), gson.fromJson(entry.getValue(), HashMap.class));
+-                 }
+-               }
+-             }
+-             return instance;
++             return thisAdapter.fromJsonTree(jsonElement);
+            }
+ 
+        }.nullSafe();

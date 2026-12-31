@@ -9,19 +9,18 @@ Signed-off-by: Min Jin <minkimzz@amazon.com>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/kubernetes/src/main/java/io/kubernetes/client/openapi/models/V1Status.java b/kubernetes/src/main/java/io/kubernetes/client/openapi/models/V1Status.java
-index 8faeacd29..e03d69e70 100644
 --- a/kubernetes/src/main/java/io/kubernetes/client/openapi/models/V1Status.java
 +++ b/kubernetes/src/main/java/io/kubernetes/client/openapi/models/V1Status.java
-@@ -389,7 +389,8 @@ public class V1Status {
+@@ -448,7 +448,8 @@
             @Override
             public V1Status read(JsonReader in) throws IOException {
               JsonElement jsonElement = elementAdapter.read(in);
 -             validateJsonElement(jsonElement);
 +             // Disable validation so delete API can tolerate non-status return object (graceful deletion)
 +             // validateJsonObject(jsonObj);
-              return thisAdapter.fromJsonTree(jsonElement);
-            }
- 
+              JsonObject jsonObj = jsonElement.getAsJsonObject();
+              // store additional fields in the deserialized instance
+              V1Status instance = thisAdapter.fromJsonTree(jsonObj);
 -- 
 2.40.0
 

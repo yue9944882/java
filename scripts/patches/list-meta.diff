@@ -9,19 +9,18 @@ Signed-off-by: Min Jin <minkimzz@amazon.com>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/kubernetes/src/main/java/io/kubernetes/client/openapi/models/V1ListMeta.java b/kubernetes/src/main/java/io/kubernetes/client/openapi/models/V1ListMeta.java
-index 4ea44ec7f..1ef9ec2a6 100644
 --- a/kubernetes/src/main/java/io/kubernetes/client/openapi/models/V1ListMeta.java
 +++ b/kubernetes/src/main/java/io/kubernetes/client/openapi/models/V1ListMeta.java
-@@ -265,7 +265,8 @@ public class V1ListMeta {
+@@ -356,7 +356,8 @@
             @Override
             public V1ListMeta read(JsonReader in) throws IOException {
               JsonElement jsonElement = elementAdapter.read(in);
 -             validateJsonElement(jsonElement);
 +             // Disable validation so delete API can tolerate non-status return object (graceful deletion)
 +             // validateJsonObject(jsonObj);
-              return thisAdapter.fromJsonTree(jsonElement);
-            }
- 
+              JsonObject jsonObj = jsonElement.getAsJsonObject();
+              // store additional fields in the deserialized instance
+              V1ListMeta instance = thisAdapter.fromJsonTree(jsonObj);
 -- 
 2.40.0
 
